@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Tapestry Crochet Helper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles/index.css" />
+  </head>
+  <body>
+    <form id="sizeInput">
+      Number of Rows:
+      <input type="number" id="rowsInput" name="rows" min="1" value="1" />
+      Number of Columns:
+      <input type="number" id="colsInput" name="columns" min="1" value="1" />
+      <label for="gridImage">Choose a grid to upload</label>
+      <input type="file" id="gridImage" accept="image/jpeg image/png" />
+      <input type="submit" />
+    </form>
+
+    <div id="gridCanvas"></div>
+    <img src="" id="gridPreview" />
+
+    <script src="src/index.js"></script>
+  </body>
+</html>
