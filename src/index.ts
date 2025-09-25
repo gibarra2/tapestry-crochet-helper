@@ -1,9 +1,5 @@
-const rowsInput: HTMLInputElement | null = document.getElementById(
-  "rowsInput"
-) as HTMLInputElement;
-const colsInput: HTMLInputElement | null = document.getElementById(
-  "colsInput"
-) as HTMLInputElement;
+const rowsInput: HTMLInputElement | null = document.getElementById("rowsInput") as HTMLInputElement;
+const colsInput: HTMLInputElement | null = document.getElementById("colsInput") as HTMLInputElement;
 const sizeInput: HTMLElement | null = document.getElementById("sizeInput");
 const gridCanvas: HTMLElement | null = document.getElementById("gridCanvas");
 
@@ -22,9 +18,7 @@ function createGrid(matrix: string[][]) {
     }
   }
 
-  let children: NodeListOf<ChildNode> | [] = gridCanvas?.childNodes
-    ? gridCanvas.childNodes
-    : [];
+  let children: NodeListOf<ChildNode> | [] = gridCanvas?.childNodes ? gridCanvas.childNodes : [];
   if (children && children.length === 1) {
     gridCanvas?.replaceChild(table, children[0]!);
   } else {
@@ -33,9 +27,7 @@ function createGrid(matrix: string[][]) {
 }
 
 function redrawGridFromImage(event: Event) {
-  const gridFile: File | undefined = (
-    (event.target as HTMLFormElement).elements[2] as HTMLInputElement
-  ).files![0];
+  const gridFile: File | undefined = ((event.target as HTMLFormElement).elements[2] as HTMLInputElement).files![0];
 
   if (gridFile) {
     const reader: FileReader = new FileReader();
@@ -47,15 +39,10 @@ function redrawGridFromImage(event: Event) {
         const canvas: HTMLCanvasElement = document.createElement("canvas");
         canvas.width = img.width;
         canvas.height = img.height;
-        const context: CanvasRenderingContext2D | null =
-          canvas.getContext("2d");
+        const context: CanvasRenderingContext2D | null = canvas.getContext("2d");
         context?.drawImage(img, 0, 0);
 
-        const matrix: string[][] = convertGridImageToMatrix(
-          img.width,
-          img.height,
-          context!
-        );
+        const matrix: string[][] = convertGridImageToMatrix(img.width, img.height, context!);
 
         createGrid(matrix);
       });
@@ -82,11 +69,7 @@ function convertRGBToHex(r: number, g: number, b: number) {
   return `#${redHex}${greenHex}${blueHex}`;
 }
 
-function convertGridImageToMatrix(
-  width: number,
-  height: number,
-  context: CanvasRenderingContext2D
-): string[][] {
+function convertGridImageToMatrix(width: number, height: number, context: CanvasRenderingContext2D): string[][] {
   const rows: number = parseInt(rowsInput?.value!);
   const cols: number = parseInt(colsInput?.value!);
 
@@ -101,17 +84,8 @@ function convertGridImageToMatrix(
       const centerX: number = j * cellWidth + cellWidth / 2;
       const centerY: number = i * cellHeight + cellHeight / 2;
 
-      const pixelData: ImageDataArray = context.getImageData(
-        centerX,
-        centerY,
-        1,
-        1
-      ).data;
-      const hexValue: string = convertRGBToHex(
-        pixelData[0]!,
-        pixelData[1]!,
-        pixelData[2]!
-      );
+      const pixelData: ImageDataArray = context.getImageData(centerX, centerY, 1, 1).data;
+      const hexValue: string = convertRGBToHex(pixelData[0]!, pixelData[1]!, pixelData[2]!);
       row.push(hexValue);
     }
     matrix.push(row);

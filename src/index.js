@@ -15,9 +15,7 @@ function createGrid(matrix) {
             cell.style.backgroundColor = bgColor;
         }
     }
-    var children = (gridCanvas === null || gridCanvas === void 0 ? void 0 : gridCanvas.childNodes)
-        ? gridCanvas.childNodes
-        : [];
+    var children = (gridCanvas === null || gridCanvas === void 0 ? void 0 : gridCanvas.childNodes) ? gridCanvas.childNodes : [];
     if (children && children.length === 1) {
         gridCanvas === null || gridCanvas === void 0 ? void 0 : gridCanvas.replaceChild(table, children[0]);
     }
