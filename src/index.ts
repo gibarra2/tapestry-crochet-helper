@@ -1,9 +1,11 @@
+import { convertRGBToHex, generateCountMatrixFromColorMatrix } from "./dataProcessingHelpers.js";
+
 const rowsInput: HTMLInputElement | null = document.getElementById("rowsInput") as HTMLInputElement;
 const colsInput: HTMLInputElement | null = document.getElementById("colsInput") as HTMLInputElement;
 const sizeInput: HTMLElement | null = document.getElementById("sizeInput");
 const gridCanvas: HTMLElement | null = document.getElementById("gridCanvas");
 
-function createGrid(matrix: string[][]) {
+function createGrid(colorMatrix: string[][], countMatrix: number[][]) {
   let table: HTMLTableElement = document.createElement("table");
   const width: number = parseInt(rowsInput?.value!);
   const height: number = parseInt(colsInput?.value!);
@@ -12,9 +14,11 @@ function createGrid(matrix: string[][]) {
     const row: HTMLTableRowElement = table.insertRow();
     for (let h = 0; h < height; h++) {
       let cell: HTMLTableCellElement = row.insertCell();
-      let bgColor: string | undefined = matrix?.[w]?.[h];
+      cell.textContent = countMatrix?.[w]?.[h]?.toString()!;
+      let bgColor: string | undefined = colorMatrix?.[w]?.[h];
 
       cell.style.backgroundColor = bgColor!;
+      cell.style.textAlign = "center";
     }
   }
 
@@ -42,9 +46,11 @@ function redrawGridFromImage(event: Event) {
         const context: CanvasRenderingContext2D | null = canvas.getContext("2d");
         context?.drawImage(img, 0, 0);
 
-        const matrix: string[][] = convertGridImageToMatrix(img.width, img.height, context!);
+        const colorMatrix: string[][] = convertGridImageToColorMatrix(img.width, img.height, context!);
 
-        createGrid(matrix);
+        const countMatrix: number[][] = generateCountMatrixFromColorMatrix(colorMatrix);
+
+        createGrid(colorMatrix, countMatrix);
       });
 
       if (typeof e.target?.result == "string") {
@@ -56,20 +62,7 @@ function redrawGridFromImage(event: Event) {
   }
 }
 
-const toHex = (value: number): string => {
-  const hex: string = Math.round(value).toString(16);
-  return hex.length === 1 ? "0" + hex : hex;
-};
-
-function convertRGBToHex(r: number, g: number, b: number) {
-  const redHex = toHex(r);
-  const greenHex = toHex(g);
-  const blueHex = toHex(b);
-
-  return `#${redHex}${greenHex}${blueHex}`;
-}
-
-function convertGridImageToMatrix(width: number, height: number, context: CanvasRenderingContext2D): string[][] {
+function convertGridImageToColorMatrix(width: number, height: number, context: CanvasRenderingContext2D): string[][] {
   const rows: number = parseInt(rowsInput?.value!);
   const cols: number = parseInt(colsInput?.value!);
 
